@@ -141,7 +141,7 @@ export default function SobreMim() {
                 <div className="aboutme-mobile-panel">
                   <span>Full Stack</span>
                   <strong>Sistemas reais, dados e automações</strong>
-                  <small>Servix • GIEPI • Código TCC • Cardápios digitais</small>
+                  <small>Império Mercado • REALIZE • IFMA Acesso • Servix • AQARH</small>
                 </div>
               )}
             </div>
@@ -183,17 +183,19 @@ export default function SobreMim() {
             Projetos reais e experiência prática
           </motion.h2>
           <motion.p variants={item} className="text-lg text-zinc-300 leading-relaxed max-w-3xl">
-            Atualmente evoluo projetos como o Servix, uma plataforma full stack
-            para assistências e serviços com clientes, orçamentos, ordens,
-            estoque, financeiro, prospecção e comunicação por WhatsApp. Também
-            desenvolvo soluções para o GIEPI, incluindo sistema acadêmico com
-            integração de dados da Plataforma Lattes e painel administrativo.
+            Desenvolvi o sistema de PDV e gestão do Império Mercado, uma
+            mercearia com frente de caixa integrada a balança e impressora de
+            cupom, estoque, fiado, entregas e um app desktop que se atualiza
+            sozinho. Também criei o REALIZE, sistema de gestão odontológica com
+            agenda, prontuário, orçamentos, financeiro, portal do paciente e
+            odontograma 3D.
           </motion.p>
           <motion.p variants={item} className="text-lg text-zinc-300 leading-relaxed max-w-3xl">
-            Também criei o Código TCC e cardápios digitais para negócios locais,
-            como pizzaria, churrascaria e restaurante, com experiências
-            responsivas, carrinho, personalização de pedido e fluxo de envio
-            pelo WhatsApp.
+            No IFMA, desenvolvi o controle de acesso ao refeitório com leitura
+            de cartões RFID (ESP32 e Arduino) e a plataforma científica AQARH,
+            que coleta dados da Plataforma Lattes. Sigo evoluindo o Servix, um
+            SaaS para assistências e serviços, e crio sites e cardápios
+            digitais para negócios locais.
           </motion.p>
           <motion.ul variants={item} className="mt-6 space-y-2 text-zinc-300 list-disc list-inside">
             <li>APIs, integrações e automações</li>

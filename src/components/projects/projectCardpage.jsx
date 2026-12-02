@@ -1,19 +1,23 @@
 import { motion, useReducedMotion } from "framer-motion";
+import { FiMaximize2 } from "react-icons/fi";
 import { TECHS } from "../../data/techs";
 
-const ProjectCard = ({
-  title,
-  category,
-  description,
-  image,
-  gallery = [],
-  technologies = [],
-  url,
-  repo,
-}) => {
+const ProjectCard = ({ project, onOpen }) => {
   const shouldReduceMotion = useReducedMotion();
+  const {
+    titulo: title,
+    categoria: category,
+    descricao: description,
+    image,
+    gallery = [],
+    techs: technologies = [],
+    link: url,
+    repo,
+    status,
+  } = project;
   const galleryPreview = gallery.slice(0, 3);
-  const hasActions = Boolean(url || repo);
+  const extraImages = gallery.length - galleryPreview.length;
+  const totalImages = gallery.length + 1;
 
   return (
     <motion.article
@@ -34,44 +38,62 @@ const ProjectCard = ({
         />
 
         <div className="project-page-overlay">
-          {hasActions ? (
-            <div className="project-page-actions">
-              {url && (
-                <a href={url} target="_blank" rel="noreferrer" className="project-page-action">
-                  Ver site
-                </a>
-              )}
-              {repo && (
-                <a href={repo} target="_blank" rel="noreferrer" className="project-page-action is-secondary">
-                  Código
-                </a>
-              )}
-            </div>
-          ) : (
-            <span className="project-page-action is-disabled">
-              Em desenvolvimento
-            </span>
-          )}
+          <div className="project-page-actions">
+            <button type="button" className="project-page-action" onClick={() => onOpen(0)}>
+              <FiMaximize2 aria-hidden="true" /> Ver detalhes
+            </button>
+            {url && (
+              <a href={url} target="_blank" rel="noreferrer" className="project-page-action is-secondary">
+                Ver site
+              </a>
+            )}
+            {repo && (
+              <a href={repo} target="_blank" rel="noreferrer" className="project-page-action is-secondary">
+                Código
+              </a>
+            )}
+          </div>
         </div>
+
+        {totalImages > 1 && (
+          <span className="project-page-count" aria-hidden="true">
+            {totalImages} telas
+          </span>
+        )}
       </div>
 
       {galleryPreview.length > 0 && (
         <div className="project-gallery-strip" aria-label={`Outras telas de ${title}`}>
           {galleryPreview.map((galleryImage, index) => (
-            <img
+            <button
               key={galleryImage}
-              src={galleryImage}
-              alt={`Tela ${index + 1} de ${title}`}
-              loading="lazy"
-              decoding="async"
-            />
+              type="button"
+              onClick={() => onOpen(index + 1)}
+              aria-label={`Abrir tela ${index + 2} de ${title}`}
+            >
+              <img src={galleryImage} alt="" loading="lazy" decoding="async" />
+              {index === galleryPreview.length - 1 && extraImages > 0 && (
+                <span className="project-gallery-more">+{extraImages}</span>
+              )}
+            </button>
           ))}
         </div>
       )}
 
       <div className="project-page-content">
-        {category && <span>{category}</span>}
-        <h3>{title}</h3>
+        <div className="project-page-meta">
+          {category && <span>{category}</span>}
+          {status && (
+            <span className="project-status" data-status={status}>
+              {status}
+            </span>
+          )}
+        </div>
+        <h3>
+          <button type="button" className="project-page-title" onClick={() => onOpen(0)}>
+            {title}
+          </button>
+        </h3>
         <p>{description}</p>
 
         <div className="project-page-techs" aria-label="Tecnologias utilizadas">

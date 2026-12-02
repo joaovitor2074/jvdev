@@ -19,6 +19,14 @@ import {
   SiPostgresql,
   SiPrisma,
   SiVite,
+  SiDrizzle,
+  SiElectron,
+  SiDocker,
+  SiThreedotjs,
+  SiGreensock,
+  SiNextdotjs,
+  SiArduino,
+  SiEspressif,
 } from "react-icons/si";
 
 export const TECHS = {
@@ -129,5 +137,53 @@ export const TECHS = {
     name:"Vite",
     icon:SiVite,
     color: "#A855F7"
-  }
+  },
+  drizzle: {
+    id: "drizzle",
+    name: "Drizzle ORM",
+    icon: SiDrizzle,
+    color: "#C5F74F",
+  },
+  electron: {
+    id: "electron",
+    name: "Electron",
+    icon: SiElectron,
+    color: "#9FEAF9",
+  },
+  docker: {
+    id: "docker",
+    name: "Docker",
+    icon: SiDocker,
+    color: "#2496ED",
+  },
+  three: {
+    id: "three",
+    name: "Three.js",
+    icon: SiThreedotjs,
+    color: "#F8FAFC",
+  },
+  gsap: {
+    id: "gsap",
+    name: "GSAP",
+    icon: SiGreensock,
+    color: "#88CE02",
+  },
+  next: {
+    id: "next",
+    name: "Next.js",
+    icon: SiNextdotjs,
+    color: "#F8FAFC",
+  },
+  arduino: {
+    id: "arduino",
+    name: "Arduino",
+    icon: SiArduino,
+    color: "#00979D",
+  },
+  esp32: {
+    id: "esp32",
+    name: "ESP32",
+    icon: SiEspressif,
+    color: "#E7352C",
+  },
 };

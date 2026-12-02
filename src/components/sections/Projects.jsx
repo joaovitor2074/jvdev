@@ -1,10 +1,14 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import ProjectCard from "../projects/ProjectCard";
+import ProjectModal from "../projects/ProjectModal";
 import Button from "../ui/Button";
-import { projetosDestaque } from "../../data/projects";
+import { projetos, projetosDestaque } from "../../data/projects";
 import "../projects/projects.css";
 
 const Projects = () => {
+  const [aberto, setAberto] = useState(null);
+
   return (
     <section id="projects" className="projects">
       <motion.div
@@ -14,11 +18,12 @@ const Projects = () => {
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
       >
-        <span className="section-kicker">GitHub e Vercel recentes</span>
+        <span className="section-kicker">Clientes reais e projetos recentes</span>
         <h2>Projetos em destaque</h2>
         <p>
-          Sistemas reais e produtos demonstráveis com foco em SaaS, front-end,
-          back-end, automação, dados e experiências web responsivas.
+          PDV para mercearia, sistema odontológico com odontograma 3D, controle
+          de acesso com RFID, SaaS, plataforma científica e sites com
+          animações. Clique em um projeto para ver as telas.
         </p>
       </motion.div>
 
@@ -26,13 +31,8 @@ const Projects = () => {
         {projetosDestaque.map((projeto) => (
           <ProjectCard
             key={projeto.id}
-            title={projeto.titulo}
-            category={projeto.categoria}
-            description={projeto.descricao}
-            image={projeto.image}
-            technologies={projeto.techs}
-            url={projeto.link}
-            repo={projeto.repo}
+            project={projeto}
+            onOpen={() => setAberto(projeto)}
           />
         ))}
       </div>
@@ -44,10 +44,12 @@ const Projects = () => {
       >
         <a href="/projects">
           <Button variant="primary" className="cursor-pointer mt-12">
-            Explorar mais projetos
+            Ver todos os {projetos.length} projetos
           </Button>
         </a>
       </motion.div>
+
+      <ProjectModal project={aberto} onClose={() => setAberto(null)} />
     </section>
   );
 };

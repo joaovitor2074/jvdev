@@ -74,11 +74,11 @@ export default function Hero() {
             variants={item}
             className="text-gray-400 max-w-xl"
           >
-            Atuo no desenvolvimento de sistemas web institucionais, SaaS,
-            cardápios digitais e aplicações responsivas, com experiência em
-            front-end, back-end, banco de dados, automações e painéis
-            administrativos. Meus projetos recentes incluem Servix, GIEPI,
-            Código TCC e soluções comerciais para atendimento via WhatsApp.
+            Desenvolvo sistemas web e desktop para clientes reais, SaaS, sites
+            institucionais e automações, do banco de dados à interface. Meus
+            projetos recentes incluem o PDV do Império Mercado, o sistema
+            odontológico REALIZE, o controle de acesso com RFID do IFMA, o
+            Servix e a plataforma científica AQARH.
           </motion.p>
 
           <motion.div variants={item} className="hero-actions">

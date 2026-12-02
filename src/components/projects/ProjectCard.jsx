@@ -1,17 +1,21 @@
 import { motion, useReducedMotion } from "framer-motion";
+import { FiMaximize2 } from "react-icons/fi";
 import { TECHS } from "../../data/techs";
 
-const ProjectCard = ({
-  title,
-  category,
-  description,
-  image,
-  technologies = [],
-  url,
-  repo,
-}) => {
+const ProjectCard = ({ project, onOpen }) => {
   const shouldReduceMotion = useReducedMotion();
-  const hasActions = Boolean(url || repo);
+  const {
+    titulo: title,
+    categoria: category,
+    descricao: description,
+    image,
+    gallery = [],
+    techs: technologies = [],
+    link: url,
+    repo,
+    status,
+  } = project;
+  const totalImages = gallery.length + 1;
 
   return (
     <motion.article
@@ -29,43 +33,43 @@ const ProjectCard = ({
           className="project-image"
           loading="lazy"
           decoding="async"
-          sizes="(min-width: 1024px) 45vw, 100vw"
+          sizes="(min-width: 1120px) 30vw, (min-width: 720px) 45vw, 100vw"
         />
 
         <div className="project-overlay">
-          {hasActions ? (
-            <div className="project-actions">
-              {url && (
-                <a
-                  href={url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="project-btn"
-                >
-                  Ver site
-                </a>
-              )}
-              {repo && (
-                <a
-                  href={repo}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="project-btn project-btn-secondary"
-                >
-                  Código
-                </a>
-              )}
-            </div>
-          ) : (
-            <span className="project-btn project-btn-disabled">
-              Em desenvolvimento
-            </span>
-          )}
+          <div className="project-actions">
+            <button type="button" className="project-btn" onClick={onOpen}>
+              <FiMaximize2 aria-hidden="true" /> Ver detalhes
+            </button>
+            {url && (
+              <a href={url} target="_blank" rel="noreferrer" className="project-btn project-btn-secondary">
+                Ver site
+              </a>
+            )}
+            {repo && (
+              <a href={repo} target="_blank" rel="noreferrer" className="project-btn project-btn-secondary">
+                Código
+              </a>
+            )}
+          </div>
         </div>
+
+        {totalImages > 1 && (
+          <span className="project-count" aria-hidden="true">
+            {totalImages} telas
+          </span>
+        )}
       </div>
 
       <div className="project-content">
-        {category && <span className="project-category">{category}</span>}
+        <div className="project-meta">
+          {category && <span className="project-category">{category}</span>}
+          {status && (
+            <span className="project-status" data-status={status}>
+              {status}
+            </span>
+          )}
+        </div>
         <h3>{title}</h3>
         <p>{description}</p>
 

@@ -100,17 +100,17 @@ export default function AboutSection() {
             </p>
 
             <p className="text-gray-400 leading-relaxed">
-              Nos projetos mais recentes, evoluí o Servix, uma plataforma para
-              assistências e serviços com clientes, orçamentos, ordens,
-              estoque, financeiro e comunicação por WhatsApp. Também atuei no
-              ecossistema do GIEPI, com integração de dados, scraping e gestão
-              acadêmica.
+              Nos projetos mais recentes, desenvolvi o PDV e a gestão do Império
+              Mercado (com balança, impressora de cupom e app desktop) e o
+              REALIZE, sistema odontológico com agenda, prontuário, financeiro e
+              odontograma 3D. Também desenvolvi o controle de acesso com RFID do
+              refeitório do IFMA e evoluí o Servix e a plataforma AQARH.
             </p>
 
             <p className="text-gray-400 leading-relaxed">
-              Também desenvolvi o Código TCC e cardápios digitais para negócios
-              locais, reforçando minha prática com interfaces responsivas,
-              fluxos de pedido e produtos pensados para usuários finais.
+              Além dos sistemas, crio sites institucionais, landing pages e
+              cardápios digitais para negócios locais, com interfaces
+              responsivas, animações e contato direto pelo WhatsApp.
             </p>
 
             <motion.div whileHover={{ scale: 1.015 }} whileTap={{ scale: 0.95 }}>
@@ -134,9 +134,9 @@ export default function AboutSection() {
 
             {isMobile ? (
               <div className="about-mobile-panel">
-                <span>GIEPI</span>
-                <strong>SaaS, dados e automações</strong>
-                <small>Servix • GIEPI • Código TCC • Cardápios digitais</small>
+                <span>Full Stack</span>
+                <strong>Sistemas, SaaS e automações</strong>
+                <small>Império Mercado • REALIZE • IFMA Acesso • Servix • AQARH</small>
               </div>
             ) : (
               <motion.div
