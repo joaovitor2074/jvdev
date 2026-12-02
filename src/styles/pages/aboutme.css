@@ -98,7 +98,30 @@
 
 .techs .icon:hover {
   background: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.34);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.34), 0 0 26px -6px currentColor;
+}
+
+/* onda: cada ícone flutua com um pequeno atraso em relação ao anterior */
+.techs .icon svg {
+  animation: tech-wave 3.2s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 0.14s);
+  filter: drop-shadow(0 0 10px color-mix(in srgb, currentColor 35%, transparent));
+}
+
+@keyframes tech-wave {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .techs .icon svg {
+    animation: none;
+  }
 }
 
 @media (min-width: 768px) {

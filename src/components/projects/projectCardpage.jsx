@@ -1,9 +1,11 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { FiMaximize2 } from "react-icons/fi";
 import { TECHS } from "../../data/techs";
+import { useTilt } from "../../hooks/useSpotlight";
 
 const ProjectCard = ({ project, onOpen }) => {
   const shouldReduceMotion = useReducedMotion();
+  const tilt = useTilt(6);
   const {
     titulo: title,
     categoria: category,
@@ -22,6 +24,8 @@ const ProjectCard = ({ project, onOpen }) => {
   return (
     <motion.article
       className="project-page-card"
+      style={tilt.style}
+      {...tilt.handlers}
       initial={shouldReduceMotion ? false : { opacity: 0, y: 44 }}
       whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}

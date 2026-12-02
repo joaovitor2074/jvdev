@@ -234,7 +234,7 @@ export default function SobreMim() {
             <motion.div
               key={i}
               className="icon"
-              style={{ color: tech.color }}
+              style={{ color: tech.color, "--i": i }}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}

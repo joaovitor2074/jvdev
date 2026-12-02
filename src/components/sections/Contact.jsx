@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { FaEnvelope, FaLinkedin, FaGithub } from "react-icons/fa";
+import { useTilt } from "../../hooks/useSpotlight";
 
 const contacts = [
   {
@@ -24,6 +25,40 @@ const contacts = [
   },
 ];
 
+function ContactCard({ item, index }) {
+  const Icon = item.icon;
+  const tilt = useTilt(10);
+
+  return (
+    <motion.a
+      href={item.href}
+      target={item.external ? "_blank" : undefined}
+      rel={item.external ? "noreferrer" : undefined}
+      initial={{ opacity: 0, y: 34 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ delay: index * 0.12 }}
+      viewport={{ once: true }}
+      whileHover="hover"
+      style={tilt.style}
+      {...tilt.handlers}
+      className="contact-card group relative rounded-2xl p-6 sm:p-8 bg-white/5 border border-white/10 hover:border-blue-500/40 transition-colors"
+    >
+      <div
+        className={`absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-20 transition bg-gradient-to-br ${item.bg}`}
+      />
+      <div className="relative flex flex-col items-center gap-4">
+        <motion.span
+          variants={{ hover: { y: [0, -8, 0], rotate: [0, -8, 8, 0], transition: { duration: 0.6 } } }}
+          className="contact-card-icon"
+        >
+          <Icon className="text-4xl text-white group-hover:text-blue-300 transition" />
+        </motion.span>
+        <span className="text-white text-lg font-medium">{item.label}</span>
+      </div>
+    </motion.a>
+  );
+}
+
 export default function Contact() {
   return (
     <section className="relative py-20 sm:py-28 px-4 sm:px-6 overflow-hidden">
@@ -35,9 +70,9 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-white text-4xl md:text-5xl font-semibold"
+          className="text-white text-4xl md:text-5xl font-bold"
         >
-          Vamos conversar
+          Vamos <span className="text-gradient">conversar</span>
         </motion.h2>
 
         <motion.p
@@ -53,35 +88,9 @@ export default function Contact() {
         </motion.p>
 
         <div className="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6">
-          {contacts.map((item, index) => {
-            const Icon = item.icon;
-
-            return (
-              <motion.a
-                key={item.label}
-                href={item.href}
-                target={item.external ? "_blank" : undefined}
-                rel={item.external ? "noreferrer" : undefined}
-                initial={{ opacity: 0, y: 34 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.12 }}
-                viewport={{ once: true }}
-                whileHover={{ scale: 1.04 }}
-                className="group relative rounded-lg p-6 sm:p-8 backdrop-blur-xl bg-white/5 border border-white/10 hover:border-blue-500/40 transition-all"
-              >
-                <div
-                  className={`absolute inset-0 rounded-lg opacity-0 group-hover:opacity-20 transition bg-gradient-to-br ${item.bg}`}
-                />
-
-                <div className="relative flex flex-col items-center gap-4">
-                  <Icon className="text-4xl text-white group-hover:text-blue-400 transition" />
-                  <span className="text-white text-lg font-medium">
-                    {item.label}
-                  </span>
-                </div>
-              </motion.a>
-            );
-          })}
+          {contacts.map((item, index) => (
+            <ContactCard key={item.label} item={item} index={index} />
+          ))}
         </div>
 
         <motion.a
@@ -91,7 +100,7 @@ export default function Contact() {
           transition={{ delay: 0.35 }}
           viewport={{ once: true }}
           whileHover={{ scale: 1.04 }}
-          className="inline-block mt-12 sm:mt-16 px-8 sm:px-10 py-4 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 transition"
+          className="btn-shine inline-block mt-12 sm:mt-16 px-8 sm:px-10 py-4 rounded-xl bg-blue-600 text-white font-medium hover:bg-blue-700 transition shadow-[0_12px_40px_-12px_rgba(37,99,235,0.9)]"
         >
           Mais informações de contato
         </motion.a>

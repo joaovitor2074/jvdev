@@ -1,6 +1,7 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense } from "react";
 import { motion } from "framer-motion";
 import Button from "../ui/Button";
+import { useIsDesktop } from "../../hooks/useMediaQuery";
 import "../../styles/sections/AboutSection.css";
 
 const ModelTest = lazy(() => import("./ModelTest"));
@@ -48,21 +49,9 @@ const glowPulse = {
   },
 };
 
-function useIsMobile(breakpoint = 768) {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const onResize = () => setIsMobile(window.innerWidth < breakpoint);
-    onResize();
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, [breakpoint]);
-
-  return isMobile;
-}
-
 export default function AboutSection() {
-  const isMobile = useIsMobile();
+  // decidido já no primeiro render: no celular o three.js nem é baixado
+  const isMobile = !useIsDesktop();
 
   return (
     <section
@@ -89,7 +78,7 @@ export default function AboutSection() {
           <motion.div variants={itemLeft} className="space-y-6">
             <span className="section-kicker">Sobre mim</span>
             <h2 className="text-4xl md:text-5xl font-bold">
-              Experiência em <span className="text-blue-500">sistemas reais</span>
+              Experiência em <span className="text-gradient">sistemas reais</span>
             </h2>
 
             <p className="text-gray-300 leading-relaxed">
@@ -139,24 +128,20 @@ export default function AboutSection() {
                 <small>Império Mercado • REALIZE • IFMA Acesso • Servix • AQARH</small>
               </div>
             ) : (
-              <motion.div
-                className="relative z-40 w-full h-full flex items-center justify-center"
-                animate={{
-                  x: ["0%", "0%", "110%", "110%", "-24%", "0%"],
-                  opacity: [1, 1, 1, 0, 0, 1],
-                  scale: [1, 1, 1, 0.94, 0.94, 1],
-                }}
-                transition={{
-                  duration: 16,
-                  times: [0, 0.42, 0.5, 0.52, 0.65, 1],
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-              >
+              <div className="relative z-40 w-full h-full">
                 <Suspense fallback={<div className="about-model-loading" />}>
                   <ModelTest />
                 </Suspense>
-              </motion.div>
+                <motion.p
+                  className="about-model-hint"
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 1.2, duration: 0.6 }}
+                >
+                  <span aria-hidden="true">✦</span> Passe o mouse nas teclas
+                </motion.p>
+              </div>
             )}
           </motion.div>
         </div>

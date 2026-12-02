@@ -118,4 +118,10 @@ export const skills = [
     emissive: "#000",
     icon: "/icons/png/redes.png",
   },
+  {
+    id: "typescript",
+    name: "TypeScript",
+    colors: ["#1E4E8C", "#020617"],
+    emissive: "#3178C6",
+  },
 ];

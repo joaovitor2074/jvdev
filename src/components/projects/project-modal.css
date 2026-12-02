@@ -33,6 +33,62 @@
   background: #fbbf24;
 }
 
+/* Luz que segue o mouse nos cards de projeto (--mx/--my vêm do useTilt) */
+.project-card,
+.project-page-card {
+  --mx: 50%;
+  --my: 0%;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card::after,
+.project-page-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  background:
+    radial-gradient(380px circle at var(--mx) var(--my), rgba(96, 165, 250, 0.14), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.project-card::before,
+.project-page-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  padding: 1px;
+  border-radius: inherit;
+  background: radial-gradient(240px circle at var(--mx) var(--my), rgba(125, 211, 252, 0.9), transparent 60%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.project-card:hover::after,
+.project-card:hover::before,
+.project-page-card:hover::after,
+.project-page-card:hover::before {
+  opacity: 1;
+}
+
+.project-card:hover,
+.project-page-card:hover {
+  border-color: rgba(96, 165, 250, 0.35);
+  box-shadow: 0 30px 60px -20px rgba(37, 99, 235, 0.45);
+}
+
+.project-page-card {
+  position: relative;
+}
+
 /* Modal */
 .pm-backdrop {
   position: fixed;
