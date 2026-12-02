@@ -62,8 +62,8 @@ function Scene({ pointerX, pointerY }) {
     const y = pointerY?.get?.() ?? 0;
 
     if (rig.current) {
-      rig.current.rotation.y = THREE.MathUtils.damp(rig.current.rotation.y, x * 0.9, 3, delta);
-      rig.current.rotation.x = THREE.MathUtils.damp(rig.current.rotation.x, y * 0.6, 3, delta);
+      rig.current.rotation.y = THREE.MathUtils.damp(rig.current.rotation.y, x * 0.55, 3, delta);
+      rig.current.rotation.x = THREE.MathUtils.damp(rig.current.rotation.x, y * 0.4, 3, delta);
     }
 
     if (shell.current) {
@@ -80,7 +80,7 @@ function Scene({ pointerX, pointerY }) {
 
       <group ref={rig}>
         <Float speed={1.3} rotationIntensity={0.4} floatIntensity={1.1}>
-          <mesh position={[2.95, -2.15, -0.7]}>
+          <mesh position={[2.45, -2.3, -0.7]}>
             <icosahedronGeometry args={[0.52, 12]} />
             <MeshDistortMaterial
               color="#4338ca"
@@ -95,7 +95,7 @@ function Scene({ pointerX, pointerY }) {
         </Float>
 
         <Float speed={1.7} rotationIntensity={0.6} floatIntensity={1.4}>
-          <mesh position={[-3.25, -0.55, -0.4]}>
+          <mesh position={[-1.9, 2.55, -0.6]}>
             <octahedronGeometry args={[0.34, 0]} />
             <meshStandardMaterial
               color="#0e7490"

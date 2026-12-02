@@ -187,7 +187,8 @@
 
 .hero-orbit {
   position: absolute;
-  inset: -34% -22%;
+  /* não avança sobre a coluna de texto (lado esquerdo menor) */
+  inset: -34% -22% -34% -6%;
   z-index: 0;
   pointer-events: none;
 }
