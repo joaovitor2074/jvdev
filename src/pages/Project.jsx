@@ -8,6 +8,7 @@ import { projetos, TIPOS_PROJETO } from "../data/projects";
 
 import "../styles/pages/project.css";
 
+import { usePageMeta } from "../hooks/usePageMeta";
 const contarPorTipo = (tipo) => projetos.filter((projeto) => projeto.tipo === tipo).length;
 
 const NUMEROS = [
@@ -38,6 +39,7 @@ const item = {
 };
 
 export default function Projects() {
+  usePageMeta("Projetos", `${projetos.length} projetos: PDV com balança e impressora, sistema odontológico com odontograma 3D, SaaS, controle de acesso com RFID, sites e cardápios digitais.`);
   const [filtro, setFiltro] = useState("todos");
   const [aberto, setAberto] = useState(null);
 

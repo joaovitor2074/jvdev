@@ -31,6 +31,7 @@ import {
 import Button from "../components/ui/Button";
 import "../styles/pages/aboutme.css";
 
+import { usePageMeta } from "../hooks/usePageMeta";
 const CoffeeScene = lazy(() => import("../components/Skills3D/CoffeeScene"));
 
 function useIsDesktop(breakpoint = 768) {
@@ -91,6 +92,7 @@ const item = {
 };
 
 export default function SobreMim() {
+  usePageMeta("Sobre mim", "Trajetória de João Vitor: do autodidatismo em 2023 ao IFMA, bolsa de Iniciação Científica Júnior do CNPq e sistemas para clientes reais.");
   const isDesktop = useIsDesktop();
 
   return (

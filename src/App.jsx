@@ -12,6 +12,10 @@ const Home = lazy(() => import("./pages/Home"));
 const SobreMim = lazy(() => import("./pages/SobreMim"));
 const Projects = lazy(() => import("./pages/Project"));
 const Contact = lazy(() => import("./pages/Contato"));
+const ProjetoDetalhe = lazy(() => import("./pages/ProjetoDetalhe"));
+const Curriculo = lazy(() => import("./pages/Curriculo"));
+const Servicos = lazy(() => import("./pages/Servicos"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 // Só opacidade: transform/filter no wrapper quebrariam os fundos `position: fixed` das páginas.
 function AnimatedRoutes() {
@@ -31,7 +35,11 @@ function AnimatedRoutes() {
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<SobreMim />} />
             <Route path="/projects" element={<Projects />} />
+            <Route path="/projects/:id" element={<ProjetoDetalhe />} />
+            <Route path="/servicos" element={<Servicos />} />
+            <Route path="/curriculo" element={<Curriculo />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </motion.div>

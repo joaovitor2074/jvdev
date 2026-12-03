@@ -7,7 +7,12 @@ import Skills from "../components/sections/Skills";
 import DeferredParticlesBg from "../components/ui/DeferredParticlesBg";
 import styles from "../styles/pages/home.module.css";
 
+import { usePageMeta } from "../hooks/usePageMeta";
 export default function Home() {
+  usePageMeta(
+    undefined,
+    "Portfólio de João Vitor Salazar Vieira, desenvolvedor Full Stack: PDV com balança e impressora, sistema odontológico com odontograma 3D, SaaS, controle de acesso com RFID e sites com React, TypeScript, Node.js e PostgreSQL."
+  );
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#020617]">
       <div className={styles.homeBg} />

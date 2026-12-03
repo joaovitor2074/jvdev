@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { FiArrowRight, FiMail } from "react-icons/fi";
+import { FiArrowRight, FiFileText, FiMail } from "react-icons/fi";
 import Button from "../ui/Button";
 import TypeRotator from "../ui/TypeRotator";
 import AnimatedNumber from "../ui/AnimatedNumber";
@@ -46,7 +46,7 @@ export default function Hero() {
         <motion.div variants={container} initial="hidden" animate="show" className="space-y-6 hero-text">
           <motion.span variants={item} className="hero-badge">
             <span className="hero-badge-dot" aria-hidden="true" />
-            Desenvolvedor Full Stack · Bolsista CNPq
+            Aberto a oportunidades · Full Stack · Bolsista CNPq
           </motion.span>
 
           <motion.h1 variants={item} className="text-4xl md:text-6xl font-bold leading-tight">
@@ -70,9 +70,15 @@ export default function Hero() {
               </Button>
             </motion.a>
 
+            <motion.a href="/curriculo" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.96 }}>
+              <Button variant="secondary" className="btn-con">
+                <FiFileText aria-hidden="true" /> Currículo
+              </Button>
+            </motion.a>
+
             <motion.a href="/contact" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.96 }}>
               <Button variant="secondary" className="btn-con">
-                <FiMail aria-hidden="true" /> Entrar em contato
+                <FiMail aria-hidden="true" /> Contato
               </Button>
             </motion.a>
           </motion.div>

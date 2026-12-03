@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { FiMaximize2 } from "react-icons/fi";
 import { TECHS } from "../../data/techs";
@@ -74,7 +75,11 @@ const ProjectCard = ({ project, onOpen }) => {
             </span>
           )}
         </div>
-        <h3>{title}</h3>
+        <h3>
+          <Link to={`/projects/${project.id}`} className="project-title-link">
+            {title}
+          </Link>
+        </h3>
         <p>{description}</p>
 
         <div className="project-techs" aria-label="Tecnologias utilizadas">

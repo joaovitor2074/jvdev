@@ -104,6 +104,18 @@ export default function Contact() {
         >
           Mais informações de contato
         </motion.a>
+
+        <motion.a
+          href="/curriculo"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.45 }}
+          viewport={{ once: true }}
+          whileHover={{ scale: 1.04 }}
+          className="inline-block mt-4 sm:mt-16 sm:ml-4 px-8 sm:px-10 py-4 rounded-xl border border-white/20 bg-white/5 text-white font-medium hover:border-blue-400/60 hover:bg-blue-900/30 transition"
+        >
+          Ver currículo
+        </motion.a>
       </div>
     </section>
   );

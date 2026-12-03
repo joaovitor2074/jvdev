@@ -5,6 +5,7 @@ import DeferredParticlesBg from "../components/ui/DeferredParticlesBg";
 
 import "../styles/pages/contact.css";
 
+import { usePageMeta } from "../hooks/usePageMeta";
 const ContactCanvas = lazy(() => import("../components/sections/ContactCanvas"));
 
 function useIsDesktop(breakpoint = 768) {
@@ -21,6 +22,7 @@ function useIsDesktop(breakpoint = 768) {
 }
 
 export default function Contact() {
+  usePageMeta("Contato", "Fale com João Vitor sobre vagas, projetos freelance ou parcerias.");
   const formRef = useRef(null);
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState(null);

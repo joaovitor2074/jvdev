@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { FiChevronLeft, FiChevronRight, FiExternalLink, FiGithub, FiX } from "react-icons/fi";
+import { Link } from "react-router-dom";
+import { FiArrowRight, FiChevronLeft, FiChevronRight, FiExternalLink, FiGithub, FiX } from "react-icons/fi";
 import { TECHS } from "../../data/techs";
 import "./project-modal.css";
 
@@ -171,11 +172,15 @@ function ModalContent({ project, startIndex, onClose }) {
               })}
             </ul>
 
+            <Link to={`/projects/${project.id}`} className="pm-link is-primary pm-case-link btn-shine" onClick={onClose}>
+              {project.caso ? "Ler o estudo de caso" : "Abrir página do projeto"} <FiArrowRight aria-hidden="true" />
+            </Link>
+
             <h3>Links</h3>
             {hasLinks ? (
               <div className="pm-links">
                 {project.link && (
-                  <a href={project.link} target="_blank" rel="noreferrer" className="pm-link is-primary">
+                  <a href={project.link} target="_blank" rel="noreferrer" className="pm-link">
                     <FiExternalLink aria-hidden="true" /> Ver site
                   </a>
                 )}

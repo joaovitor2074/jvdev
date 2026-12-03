@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://jvdev-portfolio.vercel.app/</loc><priority>1.0</priority></url>
+  <url><loc>https://jvdev-portfolio.vercel.app/about</loc><priority>0.7</priority></url>
+  <url><loc>https://jvdev-portfolio.vercel.app/projects</loc><priority>0.9</priority></url>
+  <url><loc>https://jvdev-portfolio.vercel.app/servicos</loc><priority>0.9</priority></url>
+  <url><loc>https://jvdev-portfolio.vercel.app/curriculo</loc><priority>0.9</priority></url>
+  <url><loc>https://jvdev-portfolio.vercel.app/contact</loc><priority>0.7</priority></url>
+  <url><loc>https://jvdev-portfolio.vercel.app/projects/imperio-mercado</loc><priority>0.7</priority></url>
+  <url><loc>https://jvdev-portfolio.vercel.app/projects/realize-odonto</loc><priority>0.7</priority></url>
+  <url><loc>https://jvdev-portfolio.vercel.app/projects/servix</loc><priority>0.7</priority></url>
+  <url><loc>https://jvdev-portfolio.vercel.app/projects/acesso-ifma</loc><priority>0.7</priority></url>
+  <url><loc>https://jvdev-portfolio.vercel.app/projects/aqarh</loc><priority>0.7</priority></url>
+  <url><loc>https://jvdev-portfolio.vercel.app/projects/aqarh-admin</loc><priority>0.7</priority></url>
+  <url><loc>https://jvdev-portfolio.vercel.app/projects/codigo-tcc</loc><priority>0.7</priority></url>
+  <url><loc>https://jvdev-portfolio.vercel.app/projects/delta-solucao</loc><priority>0.7</priority></url>
+  <url><loc>https://jvdev-portfolio.vercel.app/projects/lider-contabilidade</loc><priority>0.7</priority></url>
+  <url><loc>https://jvdev-portfolio.vercel.app/projects/labea</loc><priority>0.7</priority></url>
+  <url><loc>https://jvdev-portfolio.vercel.app/projects/hotel-demos</loc><priority>0.7</priority></url>
+  <url><loc>https://jvdev-portfolio.vercel.app/projects/adriano-fotografia</loc><priority>0.7</priority></url>
+  <url><loc>https://jvdev-portfolio.vercel.app/projects/michele-nutri</loc><priority>0.7</priority></url>
+  <url><loc>https://jvdev-portfolio.vercel.app/projects/geofrey-fisio</loc><priority>0.7</priority></url>
+  <url><loc>https://jvdev-portfolio.vercel.app/projects/dbsmart</loc><priority>0.7</priority></url>
+  <url><loc>https://jvdev-portfolio.vercel.app/projects/totacell</loc><priority>0.7</priority></url>
+  <url><loc>https://jvdev-portfolio.vercel.app/projects/alpha-delta</loc><priority>0.7</priority></url>
+  <url><loc>https://jvdev-portfolio.vercel.app/projects/alessandra-psicologia</loc><priority>0.7</priority></url>
+  <url><loc>https://jvdev-portfolio.vercel.app/projects/pizzaria-chilena</loc><priority>0.7</priority></url>
+  <url><loc>https://jvdev-portfolio.vercel.app/projects/churrascaria-nacional</loc><priority>0.7</priority></url>
+  <url><loc>https://jvdev-portfolio.vercel.app/projects/primavera-sabor</loc><priority>0.7</priority></url>
+  <url><loc>https://jvdev-portfolio.vercel.app/projects/security-dashboard</loc><priority>0.7</priority></url>
+  <url><loc>https://jvdev-portfolio.vercel.app/projects/quiz-programacao</loc><priority>0.7</priority></url>
+  <url><loc>https://jvdev-portfolio.vercel.app/projects/jv-movies</loc><priority>0.7</priority></url>
+</urlset>

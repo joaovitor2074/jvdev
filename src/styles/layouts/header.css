@@ -115,7 +115,8 @@
   color: #93c5fd;
 }
 
-@media (max-width: 768px) {
+/* com 6 itens no menu, o hambúrguer entra já em tablets */
+@media (max-width: 980px) {
   .header-container {
     min-height: 68px;
   }

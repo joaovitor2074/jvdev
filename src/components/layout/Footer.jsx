@@ -6,6 +6,8 @@ const links = [
   { label: "Início", href: "/" },
   { label: "Sobre mim", href: "/about" },
   { label: "Projetos", href: "/projects" },
+  { label: "Serviços", href: "/servicos" },
+  { label: "Currículo", href: "/curriculo" },
   { label: "Contato", href: "/contact" },
 ];
 
@@ -56,6 +58,17 @@ export default function Footer() {
             className="hover:text-blue-400 transition"
           >
             LinkedIn
+          </a>
+          <a
+            href="http://lattes.cnpq.br/2952305431264785"
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-blue-400 transition"
+          >
+            Currículo Lattes
+          </a>
+          <a href="mailto:jv.dev2074@gmail.com" className="hover:text-blue-400 transition">
+            jv.dev2074@gmail.com
           </a>
           <span className="text-sm text-gray-500 mt-2">
             © 2026 JVDev

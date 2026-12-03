@@ -27,6 +27,12 @@ import {
   SiNextdotjs,
   SiArduino,
   SiEspressif,
+  SiFlutter,
+  SiDart,
+  SiFirebase,
+  SiRailway,
+  SiPython,
+  SiMongodb,
 } from "react-icons/si";
 
 export const TECHS = {
@@ -185,5 +191,41 @@ export const TECHS = {
     name: "ESP32",
     icon: SiEspressif,
     color: "#E7352C",
+  },
+  flutter: {
+    id: "flutter",
+    name: "Flutter",
+    icon: SiFlutter,
+    color: "#47C5FB",
+  },
+  dart: {
+    id: "dart",
+    name: "Dart",
+    icon: SiDart,
+    color: "#0175C2",
+  },
+  firebase: {
+    id: "firebase",
+    name: "Firebase",
+    icon: SiFirebase,
+    color: "#FFCA28",
+  },
+  railway: {
+    id: "railway",
+    name: "Railway",
+    icon: SiRailway,
+    color: "#E5E7EB",
+  },
+  python: {
+    id: "python",
+    name: "Python",
+    icon: SiPython,
+    color: "#3776AB",
+  },
+  mongodb: {
+    id: "mongodb",
+    name: "MongoDB",
+    icon: SiMongodb,
+    color: "#47A248",
   },
 };

@@ -13,7 +13,10 @@ O portfólio destaca soluções reais em SaaS, sistemas institucionais, automaç
 ## Funcionalidades
 
 - Apresentação profissional e resumo de experiência
-- Catálogo de projetos com páginas detalhadas e galerias
+- Catálogo de projetos com filtros, galerias e estudo de caso por projeto (`/projects/:id`)
+- Currículo online com versão para salvar em PDF (`/curriculo`)
+- Página de serviços para clientes (`/servicos`) e página 404
+- SEO: título por página, prévia de compartilhamento (Open Graph), dados estruturados, sitemap e robots
 - Seção de tecnologias e competências
 - Elementos 3D interativos
 - Animações e transições de interface

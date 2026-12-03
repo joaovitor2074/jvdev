@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { FiMaximize2 } from "react-icons/fi";
 import { TECHS } from "../../data/techs";
@@ -94,9 +95,9 @@ const ProjectCard = ({ project, onOpen }) => {
           )}
         </div>
         <h3>
-          <button type="button" className="project-page-title" onClick={() => onOpen(0)}>
+          <Link to={`/projects/${project.id}`} className="project-page-title">
             {title}
-          </button>
+          </Link>
         </h3>
         <p>{description}</p>
 
